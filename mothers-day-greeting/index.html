@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>母亲节快乐 · 献给最爱的您</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob a1"></span>
+    <span class="aurora-blob a2"></span>
+    <span class="aurora-blob a3"></span>
+  </div>
+  <canvas id="flow-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="floating-hearts" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <span class="nav-brand">母亲节 · 献给妈妈</span>
+      <span class="deck-counter" id="deck-counter" aria-live="polite">1 / 9</span>
+    </nav>
+  </header>
+
+  <main class="deck" id="deck" aria-label="祝福翻页">
+    <section class="slide slide-hero is-active" data-slide="0" aria-label="封面">
+      <div class="slide-scroll slide-scroll--hero">
+        <div id="hero" class="hero">
+          <div class="hero-glow hero-glow-2"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-inner">
+            <p class="hero-kicker">这份心意，只为您一人准备</p>
+            <h1 class="hero-title">
+              <span class="title-line shimmer-text">母亲节快乐</span>
+              <span class="title-sub">愿您被全世界温柔以待</span>
+            </h1>
+            <p class="hero-lead">
+              亲爱的妈妈，谢谢您把岁月熬成汤，把牵挂织成衣，把家变成世上最暖的坐标。
+              今天不必坚强，不必操劳——您只需被宠爱、被赞美、被仰望。
+            </p>
+            <p class="hero-nav-hint">请使用页面底部的<strong>下一页</strong>按钮，慢慢读完每一页心意。</p>
+            <div class="hero-cta">
+              <button type="button" class="btn btn-primary" id="burst-btn">为您绽放礼花</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="1" aria-label="给母亲的一封信">
+      <div class="slide-scroll">
+        <div id="letter" class="letter-section inner-section">
+          <div class="section-header">
+            <h2>给母亲的一封信</h2>
+            <p>纸短情长，字字都是感恩与骄傲。</p>
+          </div>
+          <div class="letter-frame">
+            <div class="letter-seal" aria-hidden="true">礼</div>
+            <p class="letter-greeting">亲爱的妈妈：</p>
+            <p>
+              提笔写下这些字时，脑海里全是您忙碌的身影：清晨厨房里细微的声响，深夜为我掖好的被角，
+              还有每一次我回头时，您都在的原地。您从不把"辛苦"挂在嘴边，却把最好的年华悄悄给了我。
+            </p>
+            <p>
+              我曾以为长大就是走远，后来才懂——长大是想把您护在身后，像您当年护着我那样。
+              愿您少一分惦念，多一分从容；少熬夜，多晒太阳；少皱眉，多开怀大笑。
+            </p>
+            <p>
+              您不必完美，不必无所不能。您只需要做您自己——那位依然爱美、依然柔软、依然值得被全世界偏爱的人。
+            </p>
+            <p class="letter-closing">
+              今夜星河为您点亮，春风为您绕道。<br />
+              千言万语汇成一句：<strong>我爱您，不止今天，而在朝朝暮暮。</strong>
+            </p>
+            <p class="letter-signoff">您永远的儿女 · 敬上</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2" aria-label="六重祝愿">
+      <div class="slide-scroll">
+        <div id="blessing" class="wishes-section inner-section">
+          <div class="section-header">
+            <h2>献给您的六重祝愿</h2>
+            <p>每一条，都是我们替您向宇宙许下的温柔订单。</p>
+          </div>
+          <div class="wish-grid">
+            <article class="wish-card" tabindex="0">
+              <div class="wish-card-inner">
+                <span class="wish-icon">🏮</span>
+                <h3>安康常伴</h3>
+                <p>愿您筋骨柔韧如春风拂柳，夜夜睡得香甜，晨起眉间无愁云。</p>
+              </div>
+            </article>
+            <article class="wish-card" tabindex="0">
+              <div class="wish-card-inner">
+                <span class="wish-icon">🌺</span>
+                <h3>笑靥如花</h3>
+                <p>愿您的笑声清脆响亮，盖过生活的琐碎与嘈杂。</p>
+              </div>
+            </article>
+            <article class="wish-card" tabindex="0">
+              <div class="wish-card-inner">
+                <span class="wish-icon">✨</span>
+                <h3>岁月优待</h3>
+                <p>愿时光在您脸上只轻轻落款温柔，不刻风霜。</p>
+              </div>
+            </article>
+            <article class="wish-card" tabindex="0">
+              <div class="wish-card-inner">
+                <span class="wish-icon">🕊️</span>
+                <h3>心事轻盈</h3>
+                <p>愿您少为我们操心，多为自己欢喜；闲时茶香书卷，忙也从容。</p>
+              </div>
+            </article>
+            <article class="wish-card" tabindex="0">
+              <div class="wish-card-inner">
+                <span class="wish-icon">🎐</span>
+                <h3>爱与被爱</h3>
+                <p>愿您被拥抱、被赞美、被记得——您从来都值得。</p>
+              </div>
+            </article>
+            <article class="wish-card" tabindex="0">
+              <div class="wish-card-inner">
+                <span class="wish-icon">🌙</span>
+                <h3>星河入梦</h3>
+                <p>愿每一个寻常夜晚，都有好梦为您掖好被角。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3" aria-label="温柔瞬间">
+      <div class="slide-scroll">
+        <div id="moments" class="moments-section inner-section">
+          <div class="section-header">
+            <h2>铭记心间的温柔瞬间</h2>
+            <p>它们很小，却照亮我们的一生。</p>
+          </div>
+          <div class="bento-grid">
+            <div class="bento bento-wide neon-edge">
+              <h3>饭菜的香</h3>
+              <p>小时候放学推开家门，油烟里藏着一句不用说的"回来了"。那一口热汤，是世上任何餐馆都无法复制的配方。</p>
+            </div>
+            <div class="bento neon-edge">
+              <h3>背影</h3>
+              <p>下雨倾斜的伞，负重前行的肩——长大后才读懂那份不言说的倾斜。</p>
+            </div>
+            <div class="bento neon-edge">
+              <h3>唠叨</h3>
+              <p>曾被嫌弃的碎碎念，原来是世上最绵长的情书。</p>
+            </div>
+            <div class="bento bento-tall neon-edge">
+              <h3>等候</h3>
+              <p>车站、校门口、灯下……您把等待熬成了习惯，把牵挂站成了风景。</p>
+            </div>
+            <div class="bento neon-edge">
+              <h3>原谅</h3>
+              <p>无论我们闯了多大的祸，您的怀抱永远是退路。</p>
+            </div>
+            <div class="bento neon-edge">
+              <h3>骄傲</h3>
+              <p>在外谦逊的您，谈起孩子眼里却有星光——那是我们不竭的勇气源泉。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4" aria-label="献给您的话语">
+      <div class="slide-scroll">
+        <div id="quotes" class="quotes-section inner-section">
+          <div class="section-header">
+            <h2>献给您的话语</h2>
+            <p>借诗人的笔，替我们说——母亲，是人间最动人的名词。</p>
+          </div>
+          <div class="quote-cards">
+            <blockquote class="quote-card">"母亲的心是一个深渊，在它的最深处你总会得到宽恕。" <cite>—— 巴尔扎克</cite></blockquote>
+            <blockquote class="quote-card">"母爱不仅仅是指母亲对孩子的爱，也包含孩子对母亲的爱。" <cite>—— 穆尼尔·纳素夫</cite></blockquote>
+            <blockquote class="quote-card">"人即使活到八九十岁，有母亲便可以多少还有点孩子气。" <cite>—— 老舍</cite></blockquote>
+            <blockquote class="quote-card">"每一位母亲，都是独一无二的女神。" <cite>—— 献给您</cite></blockquote>
+          </div>
+          <ul class="quote-list">
+            <li>您是春风化雨的句子，是我一生反复诵读的诗。</li>
+            <li>若爱有形状，一定是您唤我乳名时的语调。</li>
+            <li>世界很大，而我只想牵着您的手，慢慢走。</li>
+            <li>今日的阳光，请替我多停驻在您的窗台片刻。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5" aria-label="时光星河">
+      <div class="slide-scroll">
+        <div id="timeline" class="timeline-section inner-section">
+          <div class="section-header">
+            <h2>时光星河</h2>
+            <p>从牵手到并肩，爱从未改变坐标。</p>
+          </div>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <time>襁褓与摇篮</time>
+                <p>您把啼哭听成乐曲，把夜色熬成黎明，第一次教会我什么是安全。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <time>奔跑与跌倒</time>
+                <p>您松开手让我奔跑，却在每一次跌倒时张开双臂——勇敢与柔软，都是您教的。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <time>远行与回眸</time>
+                <p>车票越走越厚，电话越打越长。距离丈量思念，您却始终站在原地发光。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <time>懂得与回馈</time>
+                <p>终于读懂您沉默里的万语千言，想把全世界的好都搬到您面前。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <time>此刻与未来</time>
+                <p>每一天都想对您更好一点：陪您散步、听您絮语、看您笑出皱纹里的光。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="6" aria-label="结语">
+      <div class="slide-scroll">
+        <div class="closing-section inner-section">
+          <div class="crown-flare" aria-hidden="true">
+            <svg viewBox="0 0 200 80" class="crown-svg">
+              <path fill="url(#crownG)" d="M20 60 L40 25 L60 50 L100 15 L140 50 L160 25 L180 60 Z" opacity="0.9" />
+              <defs>
+                <linearGradient id="crownG" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffd56f" />
+                  <stop offset="50%" stop-color="#ff6b9d" />
+                  <stop offset="100%" stop-color="#b366ff" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="closing-inner glass-panel glass-panel-lg">
+            <h2 class="closing-title shimmer-text">亲爱的妈妈</h2>
+            <p class="closing-text">
+              您是岁月赠我最珍贵的礼物，是平凡日子里反复出现的奇迹。<br />
+              愿今天的您：被鲜花簇拥，被掌声环绕，被爱与敬意轻轻托起。<br />
+              母亲节快乐——这份心意，专属于您。
+            </p>
+            <p class="closing-next-hint">下一页，有<strong>珍贵的照片</strong>慢慢为您浮现。</p>
+            <div class="signature">
+              <span>永远敬爱您的</span>
+              <span class="signature-name">孩子</span>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <p>母亲节快乐 · 愿星河与您同在 · 愿春风常拂您的窗前</p>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7" aria-label="珍贵的回忆">
+      <div class="slide-scroll slide-scroll-full">
+        <div class="photos-section">
+          <div class="section-header">
+            <h2>珍贵的回忆</h2>
+            <p>每一张照片，都是最美好的时光</p>
+          </div>
+          <div class="photos-container" id="photos-container">
+            <div class="photo-frame" data-index="0">
+              <img src="photos/photo5.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="1">
+              <img src="photos/photo1.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="2">
+              <img src="photos/photo2.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="3">
+              <img src="photos/photo3.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="4">
+              <img src="photos/photo4.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="5">
+              <img src="photos/photo6.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="6">
+              <img src="photos/photo7.jpg" alt="珍贵回忆" />
+            </div>
+            <div class="photo-frame" data-index="7">
+              <img src="photos/photo8.jpg" alt="珍贵回忆" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide-finale" data-slide="8" aria-label="献给您的玫瑰">
+      <div class="slide-scroll">
+        <canvas id="rose-finale-canvas" aria-hidden="true"></canvas>
+        <div class="finale-overlay">
+          <p class="finale-kicker">最后一页 · 专属于您</p>
+          <h2 class="finale-title">一束永不凋谢的光</h2>
+          <p class="finale-sub">愿它陪着您，在每一个平凡日子里闪闪发光。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="deck-nav" aria-label="翻页">
+    <button type="button" class="deck-btn deck-btn-prev" id="deck-prev" aria-label="上一页">
+      <span class="deck-btn-icon" aria-hidden="true">‹</span>
+      上一页
+    </button>
+    <div class="deck-dots" id="deck-dots" role="tablist" aria-label="页面进度"></div>
+    <button type="button" class="deck-btn deck-btn-next" id="deck-next" aria-label="下一页">
+      <span class="deck-next-label">下一页</span>
+      <span class="deck-btn-icon" aria-hidden="true">›</span>
+    </button>
+  </nav>
+
+  <div id="confetti-root" aria-hidden="true"></div>
+
+  <div id="music-control" class="music-control">
+    <button type="button" id="music-btn" class="music-btn" aria-label="播放音乐">
+      <span class="music-icon" id="music-icon">🔇</span>
+    </button>
+    <span class="music-label">听妈妈的话</span>
+  </div>
+  <audio id="bg-music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="main.js"></script>
+  <script src="rose-finale.js"></script>
+</body>
+</html>
